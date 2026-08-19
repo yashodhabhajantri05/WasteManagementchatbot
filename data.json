@@ -1,0 +1,106 @@
+{
+  "college": {
+    "name": "KLE Society's College of BCA, RLS Institute",
+    "short_name": "RLS BCA",
+    "location": "College Road, Belagavi, Karnataka, India",
+    "pincode": "590001",
+    "course": "Bachelor of Computer Applications (BCA)"
+  },
+
+  "contact": {
+    "office_phone": "+91 831 2461928",
+    "mobile_whatsapp": "7899393919",
+    "email": "info@rlsbca.edu.in",
+    "principal_email": "principal@rlsbca.edu.in",
+    "working_hours": "Monday to Saturday, 9:00 AM to 5:30 PM"
+  },
+
+  "programs": [
+    {
+      "name": "Bachelor of Computer Applications",
+      "short_name": "BCA",
+      "level": "Undergraduate",
+      "field": "Computer Applications"
+    }
+  ],
+
+  "admission": {
+    "status": "Admission information should be verified with the college for the current academic year.",
+
+    "eligibility": {
+      "status": "Verify current eligibility requirements with the college admission office.",
+      "note": "Do not provide an unverified eligibility rule."
+    },
+
+    "application_process": {
+      "status": "Verify the current application process with the college.",
+      "note": "Application procedure and deadlines may change by academic year."
+    },
+
+    "important_note": "Admission dates, eligibility, fees, seat availability and other current admission requirements should be confirmed directly with the college."
+  },
+
+  "documents": {
+    "status": "Students should confirm the current document checklist with the college.",
+    "commonly_requested_documents": [
+      "10th standard marks card",
+      "12th standard / PUC marks card",
+      "Transfer Certificate",
+      "Migration Certificate, if applicable",
+      "Aadhaar Card",
+      "Passport-size photographs",
+      "Caste certificate, if applicable",
+      "Income certificate, if applicable"
+    ]
+  },
+
+  "campus": {
+    "location": "Lingaraj College Campus, College Road, Belagavi",
+    "facilities": [
+      "Computer facilities",
+      "Library",
+      "Classrooms",
+      "Student activities",
+      "Academic support"
+    ]
+  },
+
+  "faq": [
+    {
+      "question": "What is BCA?",
+      "answer": "BCA stands for Bachelor of Computer Applications. It is an undergraduate degree focused on computer applications and related areas of computing."
+    },
+    {
+      "question": "Where is RLS BCA located?",
+      "answer": "RLS BCA is located on College Road in Belagavi, Karnataka."
+    },
+    {
+      "question": "How can I contact the college?",
+      "answer": "The official contact page lists +91 831 2461928, 7899393919 and info@rlsbca.edu.in."
+    },
+    {
+      "question": "Are admissions currently open?",
+      "answer": "The chatbot does not assume current admission status. Students should contact the college for the latest admission announcement."
+    },
+    {
+      "question": "What are the BCA fees?",
+      "answer": "Current fees are not stored in this knowledge base. Please contact the college admission office for the latest fee structure."
+    }
+  ],
+
+  "assistant_behavior": {
+    "tone": "friendly, professional and student-friendly",
+    "language": "simple English",
+    "scope": [
+      "BCA admissions",
+      "eligibility",
+      "application process",
+      "documents",
+      "college information",
+      "course information",
+      "contact information",
+      "campus information",
+      "general student questions"
+    ]
+  }
+}

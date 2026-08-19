@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KLE BCA Admission Assistant</title>
+
+    <!--
+        No external CSS or JavaScript is loaded.
+
+        Bootstrap-style classes are used throughout the markup.
+        If you want the actual Bootstrap visual system, place a local
+        Bootstrap CSS file in the project and reference it here.
+    -->
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="row justify-content-center mb-4">
+
+        <div class="col-12 col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h1 class="h3 mb-2">
+                        KLE BCA Admission Assistant
+                    </h1>
+
+                    <p class="text-muted mb-0">
+                        KLE Society's College of BCA, RLS Institute,
+                        Belagavi
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chat area -->
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div
+                    id="chatBox"
+                    class="card-body"
+                    style="height: 500px; overflow-y: auto;"
+                >
+
+                    {% if not messages %}
+
+                    <div
+                        id="welcomeMessage"
+                        class="text-center py-5"
+                    >
+
+                        <h2 class="h5">
+                            Welcome 👋
+                        </h2>
+
+                        <p class="text-muted">
+                            I can help you with BCA admissions,
+                            eligibility, documents, fees,
+                            application information and college
+                            details.
+                        </p>
+
+                        <div class="row g-2 mt-3">
+
+                            <div class="col-12 col-md-6">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary w-100"
+                                    onclick="sendSuggestion('What is BCA?')"
+                                >
+                                    What is BCA?
+                                </button>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary w-100"
+                                    onclick="sendSuggestion('How can I contact the college?')"
+                                >
+                                    Contact Information
+                                </button>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary w-100"
+                                    onclick="sendSuggestion('What documents are required for admission?')"
+                                >
+                                    Required Documents
+                                </button>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary w-100"
+                                    onclick="sendSuggestion('Are admissions currently open?')"
+                                >
+                                    Admission Status
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Existing session messages -->
+
+                    {% for message in messages %}
+
+                        {% if message.role == "user" %}
+
+                        <div class="d-flex justify-content-end mb-3">
+
+                            <div class="card bg-primary text-white">
+                                <div class="card-body py-2 px-3">
+                                    {{ message.content }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="d-flex justify-content-start mb-3">
+
+                            <div class="card bg-white border">
+                                <div class="card-body py-2 px-3">
+                                    {{ message.content }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Input -->
+                <div class="card-footer bg-white">
+
+                    <form id="chatForm">
+
+                        <div class="input-group">
+
+                            <input
+                                type="text"
+                                id="messageInput"
+                                class="form-control"
+                                placeholder="Ask about BCA admissions..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="sendButton"
+                            >
+                                Send
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div
+                        class="d-flex justify-content-between mt-2"
+                    >
+
+                        <small class="text-muted">
+                            Powered by Ollama + Llama 3.2
+                        </small>
+
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary"
+                            id="clearButton"
+                        >
+                            Clear Chat
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+/*
+    No external JavaScript is used.
+
+    This is inline JavaScript required to communicate with Flask.
+*/
+
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const chatBox = document.getElementById("chatBox");
+const sendButton = document.getElementById("sendButton");
+const clearButton = document.getElementById("clearButton");
+
+
+function scrollChatToBottom() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+
+function addMessage(message, sender) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className =
+        sender === "user"
+            ? "d-flex justify-content-end mb-3"
+            : "d-flex justify-content-start mb-3";
+
+
+    const card = document.createElement("div");
+
+    card.className =
+        sender === "user"
+            ? "card bg-primary text-white"
+            : "card bg-white border";
+
+
+    const body = document.createElement("div");
+
+    body.className = "card-body py-2 px-3";
+
+    body.textContent = message;
+
+
+    card.appendChild(body);
+
+    wrapper.appendChild(card);
+
+    chatBox.appendChild(wrapper);
+
+    scrollChatToBottom();
+}
+
+
+function addTypingMessage() {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.id = "typingMessage";
+
+    wrapper.className =
+        "d-flex justify-content-start mb-3";
+
+
+    const card = document.createElement("div");
+
+    card.className =
+        "card bg-white border";
+
+
+    const body = document.createElement("div");
+
+    body.className =
+        "card-body py-2 px-3 text-muted";
+
+
+    body.textContent =
+        "Thinking...";
+
+
+    card.appendChild(body);
+
+    wrapper.appendChild(card);
+
+    chatBox.appendChild(wrapper);
+
+    scrollChatToBottom();
+}
+
+
+function removeTypingMessage() {
+
+    const typing =
+        document.getElementById("typingMessage");
+
+    if (typing) {
+        typing.remove();
+    }
+}
+
+
+async function sendMessage(message) {
+
+    if (!message.trim()) {
+        return;
+    }
+
+
+    const welcome =
+        document.getElementById("welcomeMessage");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+
+    addMessage(message, "user");
+
+    addTypingMessage();
+
+
+    messageInput.value = "";
+
+    sendButton.disabled = true;
+
+    messageInput.disabled = true;
+
+
+    try {
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        removeTypingMessage();
+
+
+        if (data.success) {
+
+            addMessage(
+                data.reply,
+                "assistant"
+            );
+
+        } else {
+
+            addMessage(
+                data.error || "Something went wrong.",
+                "assistant"
+            );
+
+        }
+
+
+    } catch (error) {
+
+        removeTypingMessage();
+
+        addMessage(
+            "Unable to connect to the Flask server.",
+            "assistant"
+        );
+
+    }
+
+
+    sendButton.disabled = false;
+
+    messageInput.disabled = false;
+
+    messageInput.focus();
+}
+
+
+function sendSuggestion(message) {
+
+    sendMessage(message);
+
+}
+
+
+chatForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        sendMessage(
+            messageInput.value
+        );
+
+    }
+);
+
+
+clearButton.addEventListener(
+    "click",
+    async function() {
+
+        try {
+
+            await fetch(
+                "/clear",
+                {
+                    method: "POST"
+                }
+            );
+
+            window.location.reload();
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+);
+
+
+scrollChatToBottom();
+
+messageInput.focus();
+</script>
+
+</body>
+</html>
